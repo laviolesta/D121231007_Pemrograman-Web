@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cara Kerja Internet | Panduan Lengkap</title>
+  <style>
+    :root {
+      --primary: #be3455;
+      --primary-light: #d85878;
+      --primary-dark: #9c203f;
+      --dark: #333;
+      --gray: #2d2d2d;
+      --light-gray: #f5f5f5;
+      --white: #fff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--white);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      padding: 40px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.1;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    header p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    /* Navigation */
+    nav {
+      background-color: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin-left: 25px;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: var(--transition);
+      padding: 5px 0;
+      position: relative;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    
+    /* Main Content */
+    main {
+      padding: 60px 0;
+    }
+    
+    section {
+      margin-bottom: 60px;
+      padding: 40px;
+      background-color: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    h2 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--light-gray);
+    }
+    
+    p {
+      margin-bottom: 15px;
+      color: var(--gray);
+    }
+    
+    .diagram {
+      background-color: var(--light-gray);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 25px 0;
+      font-family: 'Courier New', monospace;
+      white-space: pre;
+      overflow-x: auto;
+      border-left: 4px solid var(--primary);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    .info-box {
+      background-color: rgba(190, 52, 85, 0.05);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 25px 0;
+      border-left: 4px solid var(--primary);
+    }
+    
+    .info-box h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    
+    .references {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--light-gray);
+    }
+    
+    .references h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    
+    .references ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    
+    .references li {
+      margin-bottom: 8px;
+      color: var(--gray);
+      position: relative;
+      padding-left: 15px;
+    }
+    
+    .references li::before {
+      content: "•";
+      color: var(--primary);
+      position: absolute;
+      left: 0;
+    }
+    
+    .references a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .references a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 40px 0;
+      text-align: center;
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    footer p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 10px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .nav-links li {
+        margin: 10px 0;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      section {
+        padding: 30px 20px;
+      }
+      
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <h1>Cara Kerja Internet</h1>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-container">
+      <div class="logo">Internet Guide</div>
+      <button class="mobile-menu-btn">☰</button>
+      <ul class="nav-links">
+        <li><a href="#umum">Internet</a></li>
+        <li><a href="#http">HTTP & HTTPS</a></li>
+        <li><a href="#domain">Nama Domain</a></li>
+        <li><a href="#hosting">Hosting</a></li>
+        <li><a href="#dns">DNS</a></li>
+        <li><a href="#browser">Browser</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="umum">
+      <h2>Cara Kerja Internet Secara Umum</h2>
+      <p>Internet adalah jaringan global yang menghubungkan jutaan perangkat di seluruh dunia menggunakan protokol komunikasi standar TCP/IP (Transmission Control Protocol/Internet Protocol). Jaringan ini memungkinkan pertukaran informasi dengan cara yang terdesentralisasi.</p>
+      
+      <p>Data yang dikirim melalui internet dibagi menjadi paket-paket kecil yang berisi informasi pengirim, penerima, dan urutan penyusunan kembali. Paket-paket ini kemudian dikirim melalui berbagai jalur jaringan menggunakan router, yang bertindak sebagai "pos pengiriman" yang mengarahkan paket ke tujuan akhir mereka.</p>
+      
+      <div class="diagram">
+Client → Router → ISP → Backbone Internet → Server Tujuan
+        ↑                                             ↓
+     Permintaan Data                              Data Dikirim Kembali
+      </div>
+      
+      <div class="info-box">
+        <h3>Fakta Menarik</h3>
+        <p>Internet tidak dimiliki oleh satu entitas tunggal. Ini adalah jaringan dari jaringan yang saling terhubung, dikelola oleh berbagai organisasi, termasuk penyedia layanan internet, perusahaan, pemerintah, dan lembaga akademik.</p>
+      </div>
+      
+      <p>Ketika paket-paket tiba di tujuan, mereka disusun kembali menjadi data asli. Proses ini memungkinkan komunikasi yang andal bahkan ketika beberapa bagian jaringan mengalami masalah, karena paket dapat mengambil rute alternatif.</p>
+      
+      <div class="references">
+        <h3>Referensi</h3>
+        <ul>
+          <li>Kurose, J. F., & Ross, K. W. (2017). <i>Computer Networking: A Top-Down Approach</i>. Pearson.</li>
+          <li>Tanenbaum, A. S., & Wetherall, D. J. (2011). <i>Computer Networks</i>. Prentice Hall.</li>
+          <li>Internet Society. (2021). <i>How the Internet Works</i>. <a href="https://www.internetsociety.org/internet/how-it-works/" target="_blank">https://www.internetsociety.org/internet/how-it-works/</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="http">
+      <h2>HTTP dan HTTPS</h2>
+      <p>HTTP (HyperText Transfer Protocol) adalah protokol aplikasi yang digunakan untuk mentransfer data di web. Ini berfungsi sebagai fondasi komunikasi data untuk World Wide Web.</p>
+      
+      <p>HTTPS (HyperText Transfer Protocol Secure) adalah versi aman dari HTTP yang menambahkan lapisan enkripsi menggunakan TLS (Transport Layer Security) atau SSL (Secure Sockets Layer). Enkripsi ini melindungi data sensitif seperti kata sandi, informasi kartu kredit, dan data pribadi lainnya dari penyadapan.</p>
+      
+      <div class="diagram">
+Browser → Permintaan HTTP/HTTPS → Server Web
+        ↑                                  ↓
+   Tampilkan Halaman              Proses Permintaan & 
+                                  Kirim Respons
+      </div>
+      
+      <div class="info-box">
+        <h3>Perbedaan Utama</h3>
+        <p>HTTP menggunakan port 80 dan tidak mengenkripsi data, sedangkan HTTPS menggunakan port 443 dan mengenkripsi semua komunikasi antara browser dan server. Situs web modern hampir selalu menggunakan HTTPS untuk keamanan pengguna.</p>
+      </div>
+      
+      <p>Proses HTTPS dimulai dengan "jabat tangan SSL/TLS" di mana browser dan server membuat koneksi aman. Server mengirim sertifikat digital untuk membuktikan identitasnya, dan kemudian kedua belah pihak setuju pada kunci enkripsi yang akan digunakan untuk sesi tersebut.</p>
+      
+      <div class="references">
+        <h3>Referensi</h3>
+        <ul>
+          <li>Fielding, R., et al. (1999). <i>Hypertext Transfer Protocol -- HTTP/1.1</i>. RFC 2616.</li>
+          <li>Rescorla, E. (2018). <i>The Transport Layer Security (TLS) Protocol Version 1.3</i>. RFC 8446.</li>
+          <li>MDN Web Docs. (2023). <i>An overview of HTTP</i>. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="domain">
+      <h2>Nama Domain</h2>
+      <p>Nama domain adalah alamat yang mudah diingat yang digunakan untuk mengidentifikasi sumber daya internet, seperti situs web. Sistem ini dikembangkan karena manusia lebih mudah mengingat kata daripada rangkaian angka IP address.</p>
+      
+      <p>Struktur nama domain terdiri dari beberapa bagian yang dipisahkan oleh titik. Misalnya, dalam "www.unhas.ac.id": ".id" adalah domain tingkat atas (TLD), ".ac" adalah domain tingkat kedua untuk akademik, "unhas" adalah nama organisasi, dan "www" adalah subdomain.</p>
+      
+      <div class="diagram">
+User Ketik Domain → Browser → DNS Lookup → IP Server
+                                  ↓
+                         Koneksi ke Situs Web
+      </div>
+      
+      <div class="info-box">
+        <h3>Jenis Domain</h3>
+        <p>Ada berbagai jenis TLD: gTLD (generic TLD) seperti .com, .org, .net; ccTLD (country code TLD) seperti .id (Indonesia), .us (Amerika Serikat); dan TLD baru seperti .app, .tech, .online yang diperkenalkan dalam beberapa tahun terakhir.</p>
+      </div>
+      
+      <p>Domain dikelola oleh ICANN (Internet Corporation for Assigned Names and Numbers), organisasi nirlaba yang mengawasi sistem nama domain di seluruh dunia. Untuk memiliki domain, Anda harus mendaftarkannya melalui registrar yang terakreditasi.</p>
+      
+      <div class="references">
+        <h3>Referensi</h3>
+        <ul>
+          <li>Mockapetris, P. (1987). <i>Domain names - implementation and specification</i>. RFC 1035.</li>
+          <li>ICANN. (2023). <i>Domain Name System (DNS)</i>. <a href="https://www.icann.org/resources/pages/dns-2012-02-25-en" target="_blank">https://www.icann.org/resources/pages/dns-2012-02-25-en</a></li>
+          <li>PANDI. (2023). <i>Pengelolaan Nama Domain Indonesia</i>. <a href="https://pandi.id/" target="_blank">https://pandi.id/</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="hosting">
+      <h2>Hosting</h2>
+      <p>Hosting web adalah layanan yang memungkinkan individu dan organisasi untuk membuat situs web mereka dapat diakses melalui Internet. Penyedia hosting memiliki server yang terhubung ke internet dengan kecepatan tinggi dan menyimpan file situs web Anda.</p>
+      
+      <p>Ada beberapa jenis layanan hosting: shared hosting (berbagi server dengan banyak situs), VPS (Virtual Private Server - server virtual pribadi), dedicated hosting (server fisik khusus), dan cloud hosting (menggunakan beberapa server yang terhubung).</p>
+      
+      <div class="diagram">
+Browser (User) → Permintaan File → Server Hosting
+        ↑                                        ↓
+   Tampilkan Konten                    Proses Permintaan &
+                                       Kirim File yang Diminta
+      </div>
+      
+      <div class="info-box">
+        <h3>Komponen Hosting</h3>
+        <p>Selain penyimpanan file, hosting biasanya mencakup bandwidth (jumlah data yang dapat ditransfer), uptime (persentase waktu server aktif), keamanan (firewall, SSL), dan dukungan teknis. Server hosting harus memiliki daya komputasi yang cukup untuk menangani traffic situs web.</p>
+      </div>
+      
+      <p>Ketika seseorang mengunjungi situs web Anda, browser mereka mengirim permintaan ke server hosting, yang kemudian mengirimkan file yang diperlukan (HTML, CSS, JavaScript, gambar, dll.) untuk menampilkan halaman web.</p>
+      
+      <div class="references">
+        <h3>Referensi</h3>
+        <ul>
+          <li>Buyya, R., Broberg, J., & Goscinski, A. M. (2010). <i>Cloud Computing: Principles and Paradigms</i>. Wiley.</li>
+          <li>Verma, D. C. (2004). <i>Content Distribution Networks: An Engineering Approach</i>. Wiley.</li>
+          <li>Hostinger Tutorials. (2023). <i>What Is Web Hosting?</i> <a href="https://www.hostinger.com/tutorials/what-is-web-hosting" target="_blank">https://www.hostinger.com/tutorials/what-is-web-hosting</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dns">
+      <h2>DNS (Domain Name System)</h2>
+      <p>DNS adalah sistem penamaan hierarkis dan terdistribusi untuk komputer, layanan, atau sumber daya lain yang terhubung ke Internet. Ini menerjemahkan nama domain yang mudah diingat manusia menjadi alamat IP numerik yang digunakan perangkat untuk saling berkomunikasi.</p>
+      
+      <p>Sistem DNS bekerja seperti buku telepon internet. Ketika Anda memasukkan nama domain di browser, komputer Anda memeriksa cache DNS lokal terlebih dahulu. Jika tidak ditemukan, permintaan dikirim ke DNS resolver (biasanya disediakan oleh ISP), yang kemudian mencari informasi melalui hierarki server DNS.</p>
+      
+      <div class="diagram">
+Browser → DNS Resolver → Root Server → TLD Server → Authoritative Server
+        ↑                                                      ↓
+   Dapat IP Address                                  Berikan IP Address yang 
+                                                     sesuai dengan domain
+      </div>
+      
+      <div class="info-box">
+        <h3>Jenis Server DNS</h3>
+        <p>Root Server (13 cluster di seluruh dunia), TLD Server (menyimpan informasi tentang domain tingkat atas seperti .com, .org), Authoritative Server (menyimpan informasi spesifik tentang domain tertentu), dan Recursive Resolver (melakukan pencarian atas nama klien).</p>
+      </div>
+      
+      <p>Proses resolusi DNS biasanya sangat cepat, seringkali diselesaikan dalam milidetik. Hasil pencarian DNS juga disimpan sementara di cache untuk mempercepat akses di masa mendatang ke domain yang sama.</p>
+      
+      <div class="references">
+        <h3>Referensi</h3>
+        <ul>
+          <li>Mockapetris, P. V. (1987). <i>Domain Names - Concepts and Facilities</i>. RFC 1034.</li>
+          <li>Liu, C., & Albitz, P. (2006). <i>DNS and BIND</i>. O'Reilly Media.</li>
+          <li>Cloudflare. (2023). <i>What is DNS?</i> <a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank">https://www.cloudflare.com/learning/dns/what-is-dns/</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="browser">
+      <h2>Browser Web</h2>
+      <p>Browser web adalah aplikasi perangkat lunak yang digunakan untuk mengakses informasi di World Wide Web. Browser mengambil, menyajikan, dan melintasi sumber daya web, yang diidentifikasi oleh Uniform Resource Locator (URL).</p>
+      
+      <p>Ketika Anda memasukkan URL, browser memulai serangkaian proses: memeriksa cache, melakukan pencarian DNS (jika diperlukan), membuat koneksi ke server, mengirim permintaan HTTP/HTTPS, menerima respons, dan akhirnya merender halaman.</p>
+      
+      <div class="diagram">
+User → Browser → Parsing HTML → Membangun DOM → Render Tree → Layout → Paint
+        ↑              ↓              ↓             ↓           ↓        ↓
+   Interaksi    Analisis Struktur  Membangun   Menentukan  Menghitung  Menampilkan
+                Dokumen            Model Objek  Elemen yang  Posisi &    di Layar
+                                   Dokumen      Ditampilkan  Ukuran
+      </div>
+      
+      <div class="info-box">
+        <h3>Proses Rendering</h3>
+        <p>Browser mengurai HTML untuk membangun DOM (Document Object Model), mengurai CSS untuk membangun CSSOM (CSS Object Model), menggabungkannya untuk membuat render tree, menghitung tata letak setiap elemen, dan akhirnya melukis piksel di layar. Proses ini dikenal sebagai "critical rendering path".</p>
+      </div>
+      
+      <p>Browser modern juga menjalankan JavaScript, yang dapat memodifikasi DOM dan CSSOM secara dinamis, menangani interaksi pengguna, dan berkomunikasi dengan server di latar belakang (AJAX). Mesin rendering yang berbeda (seperti Blink di Chrome, WebKit di Safari, Gecko di Firefox) dapat menampilkan halaman yang sama dengan sedikit variasi.</p>
+      
+      <div class="references">
+        <h3>Referensi</h3>
+        <ul>
+          <li>Zakas, N. C. (2010). <i>High Performance JavaScript</i>. O'Reilly Media.</li>
+          <li>Google Developers. (2023). <i>Critical Rendering Path</i>. <a href="https://developers.google.com/web/fundamentals/performance/critical-rendering-path" target="_blank">https://developers.google.com/web/fundamentals/performance/critical-rendering-path</a></li>
+          <li>MDN Web Docs. (2023). <i>How browsers work</i>. <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work" target="_blank">https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>Naura Arundaya | D121231007</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+        
+        // Close mobile menu after clicking a link
+        document.querySelector('.nav-links').classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
